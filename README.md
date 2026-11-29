@@ -1,8 +1,10 @@
 <h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hemang-patel-9/aliveicon/main/.github/assets/logo-dark.png" />
-    <img src="https://raw.githubusercontent.com/Hemang-patel-9/aliveicon/main/.github/assets/logo-light.png" alt="aliveicon" height="48" />
-  </picture>
+  <a href="https://aliveicon.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hemang-patel-9/aliveicon/main/.github/assets/banner-dark.png" />
+      <img src="https://raw.githubusercontent.com/Hemang-patel-9/aliveicon/main/.github/assets/banner-light.png" alt="aliveicon: animated SVG icons for React" width="100%" />
+    </picture>
+  </a>
 </h1>
 
 > Animated line icons for React. They draw themselves on hover, click, or page load.

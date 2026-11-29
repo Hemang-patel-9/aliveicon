@@ -69,23 +69,23 @@ const lockup = (textSize, textColor, markColor = light.brand) => {
 	</div>`;
 };
 
-const socialCard = (width, height) => {
+const socialCard = (width, height, theme = light) => {
 	const tile = Math.round(height * 0.178);
 	const gap = Math.round(tile * 0.125);
 	return `
-	<div style="width:${width}px;height:${height}px;background:${light.canvas};display:flex;align-items:center;justify-content:space-between;padding:0 ${Math.round(width * 0.067)}px;gap:48px">
+	<div style="width:${width}px;height:${height}px;background:${theme.canvas};display:flex;align-items:center;justify-content:space-between;padding:0 ${Math.round(width * 0.067)}px;gap:48px">
 		<div style="display:flex;flex-direction:column;gap:28px;max-width:${Math.round(width * 0.44)}px">
-			${lockup(Math.round(height * 0.11), light.text)}
-			<p style="font-size:${Math.round(height * 0.046)}px;line-height:1.35;color:${light.textMuted};letter-spacing:-0.01em;text-wrap:balance">${site.tagline}</p>
-			<div style="align-self:flex-start;display:flex;align-items:center;gap:12px;padding:12px 18px;border:1px solid ${light.border};border-radius:10px;background:${light.surface};font-family:'Geist Mono',monospace;font-size:${Math.round(height * 0.035)}px;color:${light.text}">
-				<span style="color:${light.brand}">$</span>npm i ${site.name}
+			${lockup(Math.round(height * 0.11), theme.text, theme.brand)}
+			<p style="font-size:${Math.round(height * 0.046)}px;line-height:1.35;color:${theme.textMuted};letter-spacing:-0.01em;text-wrap:balance">${site.tagline}</p>
+			<div style="align-self:flex-start;display:flex;align-items:center;gap:12px;padding:12px 18px;border:1px solid ${theme.border};border-radius:10px;background:${theme.surface};font-family:'Geist Mono',monospace;font-size:${Math.round(height * 0.035)}px;color:${theme.text}">
+				<span style="color:${theme.brand}">$</span>npm i ${site.name}
 			</div>
 		</div>
 		<div style="display:grid;grid-template-columns:repeat(4,${tile}px);gap:${gap}px">
 			${gridIcons
 				.map(
 					(name) =>
-						`<div style="width:${tile}px;height:${tile}px;display:grid;place-items:center;border:1px solid ${light.border};border-radius:${Math.round(tile * 0.14)}px;background:${light.surface};color:${light.icon}">${iconMarkup(name, Math.round(tile * 0.4))}</div>`
+						`<div style="width:${tile}px;height:${tile}px;display:grid;place-items:center;border:1px solid ${theme.border};border-radius:${Math.round(tile * 0.14)}px;background:${theme.surface};color:${theme.icon}">${iconMarkup(name, Math.round(tile * 0.4))}</div>`
 				)
 				.join('')}
 		</div>
@@ -174,23 +174,12 @@ try {
 	);
 
 	for (const [name, theme] of [
-		['logo-light.png', light],
-		['logo-dark.png', dark],
+		['banner-light.png', light],
+		['banner-dark.png', dark],
 	]) {
 		write(
 			path.join(assetsDir, name),
-			await render(
-				page(
-					`<div style="display:inline-block;padding:4px">${lockup(52, theme.text, theme.brand)}</div>`
-				),
-				{
-					width: 600,
-					height: 200,
-					scale: 2,
-					transparent: true,
-					selector: 'body > div',
-				}
-			)
+			await render(page(socialCard(1280, 640, theme)), { width: 1280, height: 640 })
 		);
 	}
 } finally {
