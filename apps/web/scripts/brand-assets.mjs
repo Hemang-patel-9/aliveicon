@@ -11,6 +11,7 @@ const appDir = path.resolve(import.meta.dirname, '..');
 const repoRoot = path.resolve(appDir, '../..');
 const assetsDir = path.join(repoRoot, '.github', 'assets');
 const { light, dark } = siteConfig.theme.colors;
+const GITHUB_DARK_CANVAS = '#0d1117';
 const { site } = siteConfig;
 
 const fontDir = path.join(appDir, 'node_modules', 'geist', 'dist', 'fonts');
@@ -175,7 +176,7 @@ try {
 
 	for (const [name, theme] of [
 		['banner-light.png', light],
-		['banner-dark.png', dark],
+		['banner-dark.png', { ...dark, canvas: GITHUB_DARK_CANVAS }],
 	]) {
 		write(
 			path.join(assetsDir, name),

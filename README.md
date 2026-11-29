@@ -7,7 +7,7 @@
   </a>
 </h1>
 
-> Animated line icons for React. They draw themselves on hover, click, or page load.
+> Same icon names and `size`, `color`, `strokeWidth` props as lucide-react, so moving over is mostly a change of import.
 
 <p align="left">
   <a href="https://www.npmjs.com/package/aliveicon"><img src="https://img.shields.io/npm/v/aliveicon.svg?color=blue" alt="npm version" /></a>
