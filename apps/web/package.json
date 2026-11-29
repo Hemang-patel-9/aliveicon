@@ -10,6 +10,7 @@
 	},
 	"scripts": {
 		"meta": "node scripts/generate-meta.mjs",
+		"brand": "node scripts/brand-assets.mjs",
 		"dev": "node scripts/run.mjs src next dev",
 		"dev:dist": "node scripts/use-dist.mjs && node scripts/run.mjs package next dev",
 		"build": "node scripts/run.mjs package next build",

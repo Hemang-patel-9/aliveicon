@@ -12,6 +12,10 @@ export interface ColorTokens {
 	accent: string;
 	accentHover: string;
 	accentText: string;
+	brand: string;
+	brandHover: string;
+	brandText: string;
+	brandSubtle: string;
 	focusRing: string;
 	selection: string;
 	icon: string;
@@ -211,6 +215,12 @@ const CONTRAST_PAIRS: [keyof ColorTokens, keyof ColorTokens, number][] = [
 	['accentText', 'accentHover', 4.5],
 	['textInverse', 'accent', 4.5],
 	['codeText', 'codeBg', 4.5],
+	['brand', 'canvas', 4.5],
+	['brand', 'surface', 4.5],
+	['brandText', 'brand', 4.5],
+	['brandText', 'brandHover', 4.5],
+	['text', 'brandSubtle', 4.5],
+	['text', 'selection', 4.5],
 	['focusRing', 'canvas', 3],
 	['icon', 'canvas', 3],
 	['icon', 'surface', 3],

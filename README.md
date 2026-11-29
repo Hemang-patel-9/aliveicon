@@ -1,4 +1,9 @@
-# aliveicon
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hemang-patel-9/aliveicon/main/.github/assets/logo-dark.png" />
+    <img src="https://raw.githubusercontent.com/Hemang-patel-9/aliveicon/main/.github/assets/logo-light.png" alt="aliveicon" height="48" />
+  </picture>
+</h1>
 
 > Animated line icons for React. They draw themselves on hover, click, or page load.
 

@@ -1,24 +1,22 @@
 'use client';
 
-import { Activity, type AnimatedIconHandle } from 'aliveicon';
 import Link from 'next/link';
 import { useRef } from 'react';
+import { LogoMark, type LogoMarkHandle } from '@/components/brand/LogoMark';
 
 export function Wordmark({ name }: { name: string }) {
-	const icon = useRef<AnimatedIconHandle>(null);
+	const mark = useRef<LogoMarkHandle>(null);
 
 	return (
 		<Link
 			href="/"
 			aria-label={`${name} home`}
-			onMouseEnter={() => icon.current?.startAnimation()}
-			onMouseLeave={() => icon.current?.stopAnimation()}
-			onFocus={() => icon.current?.startAnimation()}
-			onBlur={() => icon.current?.stopAnimation()}
-			className="rounded-sm text-text flex items-center gap-2 font-medium tracking-tight"
+			onMouseEnter={() => mark.current?.play()}
+			onFocus={() => mark.current?.play()}
+			className="rounded-sm text-text flex items-center gap-2"
 		>
-			<Activity ref={icon} size={20} className="inline-flex" />
-			<span className="text-lg">{name}</span>
+			<LogoMark ref={mark} size={24} playOnMount className="text-brand shrink-0" />
+			<span className="text-lg font-semibold tracking-tight">{name}</span>
 		</Link>
 	);
 }

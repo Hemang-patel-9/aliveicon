@@ -21,6 +21,10 @@
 	--color-accent: var(--c-accent);
 	--color-accent-hover: var(--c-accent-hover);
 	--color-on-accent: var(--c-accent-text);
+	--color-brand: var(--c-brand);
+	--color-brand-hover: var(--c-brand-hover);
+	--color-on-brand: var(--c-brand-text);
+	--color-brand-subtle: var(--c-brand-subtle);
 	--color-ring: var(--c-focus-ring);
 	--color-selection: var(--c-selection);
 	--color-icon: var(--c-icon);

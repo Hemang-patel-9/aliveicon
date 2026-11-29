@@ -16,7 +16,7 @@ export default function manifest(): MetadataRoute.Manifest {
 		scope,
 		display: 'browser',
 		background_color: theme.colors.light.canvas,
-		theme_color: theme.colors.light.canvas,
+		theme_color: theme.colors.light.brand,
 		icons: [
 			{ src: `${scope}icon.svg`, sizes: 'any', type: 'image/svg+xml' },
 			{ src: `${scope}apple-icon.png`, sizes: '180x180', type: 'image/png' },
