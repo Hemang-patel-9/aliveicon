@@ -61,6 +61,11 @@ export const siteConfig = {
 			license: 'Released under the MIT License.',
 		},
 	},
+	hero: {
+		headline: '{count} React icons that come alive.',
+		lead: 'Each icon draws itself on hover, click or page load, or when you call its ref. The shapes come from Lucide, with the same size, color and strokeWidth props.',
+		install: 'npm i aliveicon framer-motion',
+	},
 	theme: {
 		modes: { default: 'light', allowSystem: true },
 		colors: {

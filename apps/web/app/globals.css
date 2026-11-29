@@ -46,10 +46,11 @@
 	--shadow-overlay: var(--shadow-overlay);
 
 	--font-sans:
-		var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+		var(--font-geist-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+		Roboto, sans-serif;
 	--font-mono:
-		var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono',
-		monospace;
+		var(--font-geist-mono, ui-monospace), ui-monospace, 'SFMono-Regular', Menlo, Consolas,
+		'Liberation Mono', monospace;
 
 	--text-xs: var(--t-xs-size);
 	--text-xs--line-height: var(--t-xs-lh);
@@ -287,7 +288,7 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		color: var(--g-name-fg);
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
 		font-size: var(--t-xs-size);
 		line-height: var(--t-xs-lh);
 	}

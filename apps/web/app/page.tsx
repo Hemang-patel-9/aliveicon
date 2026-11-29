@@ -1,10 +1,13 @@
 import { Gallery } from '@/components/gallery/Gallery';
+import { Hero } from '@/components/home/Hero';
 
 export default function HomePage() {
 	return (
-		<div className="mx-auto w-full max-w-(--content-max)">
-			<h1 className="sr-only">Animated icons for React</h1>
-			<Gallery />
-		</div>
+		<>
+			<Hero />
+			<div id="icons" className="mx-auto w-full max-w-(--content-max) scroll-mt-(--header-h)">
+				<Gallery />
+			</div>
+		</>
 	);
 }

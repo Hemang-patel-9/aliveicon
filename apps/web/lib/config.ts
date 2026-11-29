@@ -91,6 +91,12 @@ export interface SiteSection {
 	footer: { columns: { title: string; links: NavLink[] }[]; credit: string; license: string };
 }
 
+export interface HeroConfig {
+	headline: string;
+	lead: string;
+	install: string;
+}
+
 export interface NumberSetting {
 	default: number;
 	min: number;
@@ -168,6 +174,7 @@ export interface PerformanceConfig {
 
 export interface SiteConfig {
 	site: SiteSection;
+	hero: HeroConfig;
 	theme: ThemeConfig;
 	gallery: GalleryConfig;
 	drawer: DrawerConfig;
@@ -251,6 +258,9 @@ export function validateConfig(config: SiteConfig): string[] {
 	const { site, theme, gallery, drawer } = config;
 
 	if (!site.name.trim()) errors.push('site.name is empty');
+	for (const key of ['headline', 'lead', 'install'] as const) {
+		if (!config.hero[key].trim()) errors.push(`hero.${key} is empty`);
+	}
 	if (site.basePath && !/^\/[^/].*[^/]$|^\/[^/]$/.test(site.basePath)) {
 		errors.push('site.basePath must start with "/" and not end with "/"');
 	}
