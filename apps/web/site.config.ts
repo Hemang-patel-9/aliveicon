@@ -15,6 +15,7 @@ export const siteConfig = {
 		lucideUrl: 'https://lucide.dev',
 		nav: [
 			{ label: 'Icons', href: '/' },
+			{ label: 'Docs', href: '/docs' },
 			{ label: 'GitHub', href: repoUrl, external: true },
 			{ label: 'npm', href: 'https://www.npmjs.com/package/aliveicon', external: true },
 		],
@@ -190,7 +191,7 @@ export const siteConfig = {
 		groupByLetter: { default: true },
 		letterRail: { default: true },
 		showAliases: { default: false },
-		clickAction: { default: 'copy', options: ['copy'] },
+		clickAction: { default: 'drawer', options: ['drawer', 'copy'] },
 		copyFormat: { default: 'import', options: ['import', 'jsx', 'name'] },
 	},
 	drawer: {

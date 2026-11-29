@@ -36,7 +36,7 @@ function layoutCss(theme: ThemeConfig) {
 		'.g-sidebar,.g-rail{display:none}',
 		'.g-grid[data-cols="fixed"]{grid-template-columns:repeat(var(--g-cols-phone),minmax(0,1fr))}',
 		`@media (min-width:${phone}px){.g-grid[data-cols="fixed"]{grid-template-columns:repeat(var(--g-cols-tablet),minmax(0,1fr))}}`,
-		`@media (min-width:${tablet}px){.g-grid[data-cols="fixed"]{grid-template-columns:repeat(var(--g-cols-desktop),minmax(0,1fr))}:root[data-settings="open"] .g-shell{grid-template-columns:var(--sidebar-w) minmax(0,1fr)}:root[data-settings="open"] .g-sidebar{display:block}.g-rail{display:flex}.g-sheet{display:none}}`,
+		`@media (min-width:${tablet}px){.g-grid[data-cols="fixed"]{grid-template-columns:repeat(var(--g-cols-desktop),minmax(0,1fr))}:root[data-settings="open"] .g-shell{grid-template-columns:var(--sidebar-w) minmax(0,1fr)}:root[data-settings="open"] .g-sidebar{display:block}.g-rail{display:flex}.g-sheet{display:none}.g-drawer{--drawer-from:translateX(32px);margin:0 0 0 auto;width:var(--drawer-w);max-width:100vw;height:100dvh;max-height:none;border-top:0;border-left:var(--border-w) solid var(--c-border-strong);border-radius:0}}`,
 	].join('\n');
 }
 

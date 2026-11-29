@@ -26,9 +26,18 @@ const columns = (page: Page) =>
 		.first()
 		.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
 
-async function ready(page: Page, { panel = true } = {}) {
+async function ready(
+	page: Page,
+	{ panel = true, settings }: { panel?: boolean; settings?: Record<string, unknown> } = {}
+) {
 	if (panel) {
 		await page.addInitScript(() => localStorage.setItem('aliveicon:settings-panel', 'open'));
+	}
+	if (settings) {
+		await page.addInitScript(
+			(value) => localStorage.setItem('aliveicon:settings:v1', value),
+			JSON.stringify(settings)
+		);
 	}
 	await page.goto('./');
 	await page.waitForLoadState('networkidle');
@@ -258,9 +267,9 @@ test.describe('columns', () => {
 });
 
 test.describe('actions', () => {
-	test('clicking a tile copies its import line', async ({ page, context }) => {
+	test('in copy mode, clicking a tile copies its import line', async ({ page, context }) => {
 		await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-		await ready(page);
+		await ready(page, { settings: { clickAction: 'copy' } });
 		await tile(page, firstIcon.slug).click();
 		await expect(page.locator('[aria-live="polite"]')).toHaveText(`Copied ${firstIcon.name}`);
 		expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
@@ -270,7 +279,7 @@ test.describe('actions', () => {
 
 	test('copy as JSX uses the current settings', async ({ page, context }) => {
 		await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-		await ready(page);
+		await ready(page, { settings: { clickAction: 'copy' } });
 		await page.getByText('JSX', { exact: true }).click();
 		await page.getByRole('switch', { name: 'Play on click' }).click();
 		await tile(page, firstIcon.slug).click();
@@ -281,7 +290,7 @@ test.describe('actions', () => {
 
 	test('the copy button and the keyboard both copy', async ({ page, context }) => {
 		await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-		await ready(page);
+		await ready(page, { settings: { clickAction: 'copy' } });
 		await tile(page, firstIcon.slug).hover();
 		await page.getByRole('button', { name: `Copy import line for ${firstIcon.name}` }).click();
 		expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(firstIcon.name);

@@ -1,6 +1,8 @@
 'use client';
 
 import {
+	lazy,
+	Suspense,
 	useCallback,
 	useDeferredValue,
 	useEffect,
@@ -15,7 +17,8 @@ import { XGlyph } from '@/components/ui/glyphs';
 import { copyText, useCopyMessage } from '@/lib/copy-store';
 import { setGridMetrics } from '@/lib/grid-metrics';
 import { CLIENT_PREFIX, SERVER_PREFIX } from '@/lib/hydration-gate';
-import { icons, iconsWithAliases, type Icon } from '@/lib/icons';
+import { iconLink, setIconParam, useIconParam } from '@/lib/icon-param';
+import { iconBySlug, icons, iconsWithAliases, type Icon } from '@/lib/icons';
 import { isPanelOpen, setPanelOpen, usePanelOpen } from '@/lib/panel-store';
 import { playSlugs } from '@/lib/play-store';
 import { setActiveTile } from '@/lib/roving-store';
@@ -36,6 +39,8 @@ const { features, site } = siteConfig;
 const { hydrateChunkSize, initialTiles } = siteConfig.performance;
 
 const COPY_LABELS = { import: 'import line', jsx: 'JSX', name: 'name' } as const;
+
+const IconDrawer = lazy(() => import('@/components/drawer/IconDrawer'));
 
 interface Group {
 	letter: string | null;
@@ -186,12 +191,44 @@ export function Gallery() {
 		void copyText(icon.slug, copySnippet(icon.name, current), icon.name);
 	}, []);
 
+	const selected = useIconParam();
+	const opener = useRef<string | null>(null);
+
 	const activate = useCallback(
 		(icon: Icon) => {
-			copyIcon(icon);
+			if (getSettings().clickAction === 'copy') {
+				copyIcon(icon);
+				return;
+			}
+			opener.current = icon.slug;
+			setIconParam(icon.slug);
 		},
 		[copyIcon]
 	);
+
+	const selectedIcon = selected ? iconBySlug.get(selected) : undefined;
+	const position = selectedIcon ? results.findIndex((icon) => icon.slug === selected) : -1;
+
+	const step = useCallback(
+		(delta: number) => {
+			if (position < 0 || results.length === 0) return;
+			setIconParam(results[(position + delta + results.length) % results.length].slug);
+		},
+		[position, results]
+	);
+
+	const closeDrawer = useCallback(() => {
+		const last = selected;
+		setIconParam(null);
+		const tile =
+			(last && document.getElementById(`tile-${last}`)) ||
+			(opener.current && document.getElementById(`tile-${opener.current}`));
+		if (tile) {
+			setActiveTile(tile.dataset.slug ?? null);
+			tile.focus({ preventScroll: true });
+		}
+		opener.current = null;
+	}, [selected]);
 
 	const playAll = useCallback(() => {
 		const top = layout.headerHeight + layout.toolbarHeight;
@@ -320,6 +357,19 @@ export function Gallery() {
 				</div>
 			</div>
 			<SettingsSheet open={sheetOpen} onClose={closeSheet} />
+			{selectedIcon ? (
+				<Suspense fallback={null}>
+					<IconDrawer
+						icon={selectedIcon}
+						position={position}
+						total={results.length}
+						onPrev={() => step(-1)}
+						onNext={() => step(1)}
+						onClose={closeDrawer}
+						shareLink={iconLink(selectedIcon.slug)}
+					/>
+				</Suspense>
+			) : null}
 			<div aria-live="polite" className="sr-only">
 				{copyMessage}
 			</div>

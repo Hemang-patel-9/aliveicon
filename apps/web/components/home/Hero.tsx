@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ArrowUpRightGlyph } from '@/components/ui/glyphs';
 import { meta } from '@/lib/meta';
 import { siteConfig } from '@/site.config';
@@ -24,6 +25,13 @@ export function Hero() {
 						>
 							Browse icons
 						</a>
+						<Link
+							href="/docs"
+							prefetch={false}
+							className="border-hair rounded-control bg-surface text-text hover:border-border-strong duration-fast inline-flex h-(--control-h) items-center px-4 text-sm font-medium transition-colors"
+						>
+							Read the docs
+						</Link>
 						<a
 							href={site.repoUrl}
 							target="_blank"

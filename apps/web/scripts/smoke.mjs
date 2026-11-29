@@ -45,7 +45,15 @@ const checks = [
 	async () => {
 		const res = await get('sitemap.xml');
 		const body = await res.text();
-		return [['sitemap.xml lists the home page', res.ok && body.includes(`<loc>${base}</loc>`)]];
+		return [
+			['sitemap.xml lists the home page', res.ok && body.includes(`<loc>${base}</loc>`)],
+			['sitemap.xml lists the docs', body.includes(`<loc>${at('docs/')}</loc>`)],
+		];
+	},
+	async () => {
+		const res = await get('docs/');
+		const body = await res.text();
+		return [['docs page returns 200 with a heading', res.status === 200 && body.includes('<h1')]];
 	},
 	async () => {
 		const res = await get('.well-known/security.txt');

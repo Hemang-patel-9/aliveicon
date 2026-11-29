@@ -55,6 +55,13 @@ const unreleasedNames = new Set(
 	mode === 'src' ? [...unreleased.matchAll(/`([A-Z][A-Za-z0-9]*)`/g)].map((m) => m[1]) : []
 );
 
+const notices = fs
+	.readFileSync(path.join(repoRoot, 'THIRD_PARTY_NOTICES.md'), 'utf8')
+	.replace(/\r\n/g, '\n');
+const brandList = notices.match(/^Brand icons \(([^)]*)\)/m)?.[1] ?? '';
+const brandNames = new Set([...brandList.matchAll(/`(\w+)`/g)].map((m) => m[1]));
+if (brandNames.size === 0) throw new Error('no brand icon list found in THIRD_PARTY_NOTICES.md');
+
 const icons = exported
 	.filter((n) => !aliasNames.has(n))
 	.sort((a, b) => {
@@ -67,6 +74,7 @@ const icons = exported
 		slug: toSlug(name),
 		letter: name[0].toLowerCase(),
 		isNew: unreleasedNames.has(name),
+		brand: brandNames.has(name),
 	}));
 
 const slugs = new Map();

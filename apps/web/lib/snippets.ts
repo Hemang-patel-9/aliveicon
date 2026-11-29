@@ -17,6 +17,26 @@ export function jsxSnippet(name: string, settings: Settings) {
 	return `<${name}${props.length ? ` ${props.join(' ')}` : ''} />`;
 }
 
+export function refSnippet(name: string) {
+	return [
+		`import { useRef } from 'react';`,
+		`import { ${name}, type AnimatedIconHandle } from 'aliveicon';`,
+		'',
+		'export function Example() {',
+		'\tconst icon = useRef<AnimatedIconHandle>(null);',
+		'',
+		'\treturn (',
+		'\t\t<button',
+		'\t\t\tonMouseEnter={() => icon.current?.startAnimation()}',
+		'\t\t\tonMouseLeave={() => icon.current?.stopAnimation()}',
+		'\t\t>',
+		`\t\t\t<${name} ref={icon} size={24} />`,
+		'\t\t</button>',
+		'\t);',
+		'}',
+	].join('\n');
+}
+
 export function copySnippet(name: string, settings: Settings) {
 	switch (settings.copyFormat) {
 		case 'name':

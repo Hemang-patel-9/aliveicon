@@ -204,7 +204,7 @@ export const fields: Field[] = [
 	toggle('animateOnClick', 'oc', 'triggers', 'Play on click', g.triggers.animateOnClick),
 	toggle('autoAnimateOnLoad', 'am', 'triggers', 'Play on mount', g.triggers.autoAnimateOnLoad),
 	option('clickAction', 'act', 'behavior', 'Tile click', g.clickAction, {
-		drawer: 'Open drawer',
+		drawer: 'Show details',
 		page: 'Open page',
 		copy: 'Copy',
 	}),

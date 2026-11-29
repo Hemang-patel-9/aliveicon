@@ -10,6 +10,8 @@ const GeistMono = localFont({
 	preload: false,
 });
 
+export const monoFontVariable = GeistMono.variable;
+
 export function fontClassNames(fonts: ThemeConfig['fonts']) {
 	return [
 		fonts.sans === 'geist' ? GeistSans.variable : '',

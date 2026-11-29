@@ -105,6 +105,22 @@ export function SlidersGlyph(props: SVGProps<SVGSVGElement>) {
 	);
 }
 
+export function ChevronLeftGlyph(props: SVGProps<SVGSVGElement>) {
+	return (
+		<Glyph {...props}>
+			<path d="m15 18-6-6 6-6" />
+		</Glyph>
+	);
+}
+
+export function ChevronRightGlyph(props: SVGProps<SVGSVGElement>) {
+	return (
+		<Glyph {...props}>
+			<path d="m9 18 6-6-6-6" />
+		</Glyph>
+	);
+}
+
 export function CopyGlyph(props: SVGProps<SVGSVGElement>) {
 	return (
 		<Glyph {...props}>

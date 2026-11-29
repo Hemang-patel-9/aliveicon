@@ -16,7 +16,7 @@ export function Wordmark({ name }: { name: string }) {
 			className="rounded-sm text-text flex items-center gap-2"
 		>
 			<LogoMark ref={mark} size={24} playOnMount className="text-brand shrink-0" />
-			<span className="text-lg font-semibold tracking-tight">{name}</span>
+			<span className="text-lg font-semibold tracking-tight max-[380px]:hidden">{name}</span>
 		</Link>
 	);
 }

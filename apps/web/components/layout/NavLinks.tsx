@@ -36,6 +36,7 @@ export function NavLinks({ items }: { items: NavLink[] }) {
 					<Link
 						key={item.label}
 						href={item.href}
+						prefetch={false}
 						aria-current={current ? 'page' : undefined}
 						className={cn(
 							linkClass,

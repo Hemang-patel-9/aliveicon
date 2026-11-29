@@ -19,6 +19,7 @@ const build = (
 	slug: string,
 	letter: string,
 	isNew: boolean,
+	brand: boolean,
 	block: string,
 	target?: string,
 	deprecated?: boolean
@@ -27,6 +28,7 @@ const build = (
 	slug,
 	letter,
 	isNew,
+	brand,
 	block,
 	flat: name.toLowerCase(),
 	words: toWords(name),
@@ -38,11 +40,29 @@ const byName = (a: Icon, b: Icon) =>
 	a.flat === b.flat ? (a.name < b.name ? -1 : 1) : a.flat < b.flat ? -1 : 1;
 
 export const icons: Icon[] = meta.icons.map((i) =>
-	build(i.name, i.slug, i.letter, i.isNew, i.block)
+	build(i.name, i.slug, i.letter, i.isNew, i.brand, i.block)
 );
 
+const brandNames = new Set(meta.icons.filter((i) => i.brand).map((i) => i.name));
+
 const aliasIcons: Icon[] = meta.aliases.map((a) =>
-	build(a.name, a.slug, a.name[0].toLowerCase(), false, a.block, a.target, a.deprecated)
+	build(
+		a.name,
+		a.slug,
+		a.name[0].toLowerCase(),
+		false,
+		brandNames.has(a.target),
+		a.block,
+		a.target,
+		a.deprecated
+	)
 );
+
+export const iconBySlug = new Map<string, Icon>(
+	[...icons, ...aliasIcons].map((icon) => [icon.slug, icon])
+);
+
+export const aliasesOf = (name: string) =>
+	aliasIcons.filter((alias) => alias.target === name).map((alias) => alias.name);
 
 export const iconsWithAliases: Icon[] = [...icons, ...aliasIcons].sort(byName);

@@ -5,6 +5,7 @@ export interface IconMeta {
 	slug: string;
 	letter: string;
 	isNew: boolean;
+	brand: boolean;
 	block: string;
 }
 

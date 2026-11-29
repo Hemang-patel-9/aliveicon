@@ -39,6 +39,10 @@ export function loadBlocks(blocks: string[]): Promise<void> {
 	return promise;
 }
 
+export function getIconComponent(name: string): IconComponent | undefined {
+	return components.get(name);
+}
+
 export function renderIcon(name: string, props: AnimatedIconProps, key: number): ReactElement {
 	return createElement(components.get(name) as IconComponent, { ...props, key });
 }
