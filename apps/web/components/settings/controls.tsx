@@ -1,8 +1,23 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
-import { COLOR_FALLBACK, type ColorField, type NumberField } from '@/lib/settings/schema';
+import type { ColorField, NumberField } from '@/lib/settings/schema';
+import { getResolvedTheme, subscribeTheme } from '@/lib/theme-store';
+import { siteConfig } from '@/site.config';
+
+const { theme } = siteConfig;
+const defaultMode: string = theme.modes.default;
+const serverTheme = defaultMode === 'dark' ? 'dark' : 'light';
+
+function useThemeIconColor() {
+	const resolved = useSyncExternalStore(
+		subscribeTheme,
+		() => getResolvedTheme(serverTheme),
+		() => serverTheme
+	);
+	return theme.colors[resolved].icon;
+}
 
 interface ShellProps {
 	id: string;
@@ -166,14 +181,14 @@ export function SwitchControl({ label, hint, checked, onChange }: SwitchProps) {
 				onClick={() => onChange(!checked)}
 				className={cn(
 					'duration-fast border-hair relative mt-0.5 h-5 w-9 shrink-0 rounded-full transition-colors',
-					checked ? 'bg-accent border-accent' : 'bg-sunken border-border-strong'
+					checked ? 'bg-brand border-brand' : 'bg-sunken border-border-strong'
 				)}
 			>
 				<span
 					aria-hidden="true"
 					className={cn(
 						'duration-fast absolute top-0.5 left-0.5 size-3.5 rounded-full transition-transform',
-						checked ? 'bg-on-accent translate-x-4' : 'bg-muted translate-x-0'
+						checked ? 'bg-on-brand translate-x-4' : 'bg-muted translate-x-0'
 					)}
 				/>
 			</button>
@@ -192,6 +207,7 @@ const presetLabel = (preset: string) => (preset === 'theme' ? 'Theme default' : 
 export function ColorControl({ field, value, onChange }: ColorProps) {
 	const id = useId();
 	const [draft, setDraft] = useState<string | null>(null);
+	const themeColor = useThemeIconColor();
 	const customValue = value === 'theme' ? '' : value;
 	const isCustom = value !== 'theme' && !field.presets.includes(value);
 
@@ -238,7 +254,7 @@ export function ColorControl({ field, value, onChange }: ColorProps) {
 						<span className="sr-only">Custom color</span>
 						<input
 							type="color"
-							value={customValue.length === 7 ? customValue : COLOR_FALLBACK}
+							value={customValue.length === 7 ? customValue : themeColor}
 							onChange={(event) => onChange(event.target.value)}
 							className="absolute inset-0 size-full cursor-pointer opacity-0"
 						/>
@@ -253,7 +269,7 @@ export function ColorControl({ field, value, onChange }: ColorProps) {
 					<input
 						type="text"
 						aria-label="Hex color"
-						placeholder={COLOR_FALLBACK}
+						placeholder={themeColor}
 						maxLength={7}
 						spellCheck={false}
 						value={draft ?? customValue}

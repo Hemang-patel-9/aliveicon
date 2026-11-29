@@ -87,6 +87,7 @@ export interface SiteSection {
 	npmUrl: string;
 	lucideUrl: string;
 	nav: NavLink[];
+	sponsor?: NavLink;
 	footer: { columns: { title: string; links: NavLink[] }[]; credit: string; license: string };
 }
 
@@ -220,6 +221,7 @@ const CONTRAST_PAIRS: [keyof ColorTokens, keyof ColorTokens, number][] = [
 	['brandText', 'brand', 4.5],
 	['brandText', 'brandHover', 4.5],
 	['text', 'brandSubtle', 4.5],
+	['brand', 'brandSubtle', 4.5],
 	['text', 'selection', 4.5],
 	['focusRing', 'canvas', 3],
 	['icon', 'canvas', 3],

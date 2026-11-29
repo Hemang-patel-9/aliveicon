@@ -89,7 +89,9 @@ function IconTileView({
 			{icon.target ? (
 				<span className="g-badge">{icon.deprecated ? 'Deprecated' : 'Alias'}</span>
 			) : showNew && icon.isNew ? (
-				<span className="g-badge">New</span>
+				<span className="g-badge" data-kind="new">
+					New
+				</span>
 			) : null}
 			<button
 				type="button"

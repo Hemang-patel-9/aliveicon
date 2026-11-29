@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+import { siteConfig } from '../site.config';
 import { countFrames } from './frames';
 
 const meta = JSON.parse(
@@ -25,7 +26,10 @@ const columns = (page: Page) =>
 		.first()
 		.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
 
-async function ready(page: Page) {
+async function ready(page: Page, { panel = true } = {}) {
+	if (panel) {
+		await page.addInitScript(() => localStorage.setItem('aliveicon:settings-panel', 'open'));
+	}
 	await page.goto('./');
 	await page.waitForLoadState('networkidle');
 	await expect(tile(page, firstIcon.slug)).toBeVisible();
@@ -86,6 +90,7 @@ test.describe('settings', () => {
 	});
 
 	test('a shared link restores the settings', async ({ page }) => {
+		await page.addInitScript(() => localStorage.setItem('aliveicon:settings-panel', 'open'));
 		await page.goto('./?style=hairline&names=0&size=40&bg=dark');
 		await page.waitForLoadState('networkidle');
 		const grid = page.locator('.g-grid').first();
@@ -168,6 +173,54 @@ test.describe('settings', () => {
 			.getByText('Dark', { exact: true })
 			.click();
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	});
+
+	test('the color field shows the icon color of the current theme', async ({ page }) => {
+		await ready(page);
+		const field = page.getByLabel('Hex color');
+		await expect(field).toHaveAttribute('placeholder', siteConfig.theme.colors.light.icon);
+		await page.getByRole('button', { name: 'Dark theme' }).click();
+		await expect(field).toHaveAttribute('placeholder', siteConfig.theme.colors.dark.icon);
+	});
+});
+
+test.describe('customize panel', () => {
+	test('is closed by default, opens from the toolbar and is remembered', async ({ page }) => {
+		await ready(page, { panel: false });
+		const button = page.getByRole('button', { name: 'Customize', exact: true });
+		await expect(page.locator('.g-sidebar')).toBeHidden();
+		await expect(button).toHaveAttribute('aria-expanded', 'false');
+
+		await button.click();
+		await expect(page.getByRole('slider', { name: 'Size' })).toBeVisible();
+		await expect(button).toHaveAttribute('aria-expanded', 'true');
+
+		await page.reload();
+		await expect(page.locator('html')).toHaveAttribute('data-settings', 'open');
+		await expect(page.getByRole('slider', { name: 'Size' })).toBeVisible();
+
+		await page.getByRole('button', { name: 'Close customize panel' }).click();
+		await expect(page.locator('.g-sidebar')).toBeHidden();
+		await expect(button).toBeFocused();
+	});
+
+	test('opening the panel narrows the grid', async ({ page }) => {
+		await ready(page, { panel: false });
+		const closed = await columns(page);
+		await page.getByRole('button', { name: 'Customize', exact: true }).click();
+		await expect.poll(() => columns(page)).toBeLessThan(closed);
+	});
+});
+
+test.describe('header', () => {
+	test('marks the current page and links to support', async ({ page }) => {
+		await ready(page);
+		const primary = page.getByRole('navigation', { name: 'Primary' });
+		await expect(primary.getByRole('link', { name: 'Icons' })).toHaveAttribute(
+			'aria-current',
+			'page'
+		);
+		await expect(page.getByRole('link', { name: 'Buy me a coffee' }).first()).toBeVisible();
 	});
 });
 
@@ -304,6 +357,19 @@ test.describe('letter rail', () => {
 		}
 	});
 
+	test('marks the last letter at the bottom of the page', async ({ page }) => {
+		await ready(page);
+		const last = lastIcon.letter.toUpperCase();
+		await expect(async () => {
+			await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+			await expect(page.getByRole('button', { name: `Jump to ${last}` })).toHaveAttribute(
+				'aria-current',
+				'true',
+				{ timeout: 500 }
+			);
+		}).toPass();
+	});
+
 	test('can be switched off', async ({ page }) => {
 		await ready(page);
 		await expect(page.getByRole('navigation', { name: 'Jump to letter' })).toBeVisible();
@@ -369,14 +435,21 @@ test.describe('phone', () => {
 	test('settings open in a bottom sheet and close with Escape', async ({ page }) => {
 		await ready(page);
 		await expect(page.locator('.g-sidebar')).toBeHidden();
-		await page.locator('button', { hasText: /^Settings$/ }).click();
-		const sheet = page.getByRole('dialog', { name: 'Settings' });
+		await page.getByRole('button', { name: 'Customize', exact: true }).click();
+		const sheet = page.getByRole('dialog', { name: 'Customize' });
 		await expect(sheet).toBeVisible();
 		await expect(sheet.getByRole('slider', { name: 'Size' })).toBeVisible();
 		await sheet.getByRole('slider', { name: 'Size' }).fill('50');
 		await page.keyboard.press('Escape');
 		await expect(sheet).toBeHidden();
 		await expect.poll(() => iconWidth(page, firstIcon.slug)).toBe('50px');
+	});
+
+	test('the toolbar leaves room for the search box', async ({ page }) => {
+		await ready(page);
+		const box = await page.getByRole('searchbox', { name: 'Search icons' }).boundingBox();
+		expect(box?.width ?? 0).toBeGreaterThan(200);
+		await expect(page.getByRole('button', { name: 'Play all visible' })).toBeVisible();
 	});
 
 	test('the rail is hidden and nothing scrolls sideways', async ({ page }) => {

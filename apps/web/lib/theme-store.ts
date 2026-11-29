@@ -46,6 +46,11 @@ export function subscribeTheme(listener: () => void) {
 	};
 }
 
+export function getResolvedTheme(fallback: 'light' | 'dark'): 'light' | 'dark' {
+	const value = document.documentElement.getAttribute('data-theme');
+	return value === 'light' || value === 'dark' ? value : fallback;
+}
+
 export function getThemeChoice(fallback: ThemeChoice): ThemeChoice {
 	const value = document.documentElement.getAttribute('data-theme-choice');
 	return isChoice(value) ? value : fallback;

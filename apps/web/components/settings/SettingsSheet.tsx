@@ -32,7 +32,7 @@ export function SettingsSheet({ open, onClose }: SettingsSheetProps) {
 	return (
 		<dialog
 			ref={ref}
-			aria-label="Settings"
+			aria-label="Customize"
 			className="g-sheet"
 			onClose={onClose}
 			onClick={(event) => {
@@ -42,10 +42,10 @@ export function SettingsSheet({ open, onClose }: SettingsSheetProps) {
 			{open ? (
 				<div className="flex max-h-[88dvh] flex-col">
 					<div className="border-b-hair flex items-center justify-between px-4 py-3">
-						<h2 className="text-text text-sm font-medium">Settings</h2>
+						<h2 className="text-text text-sm font-medium">Customize</h2>
 						<button
 							type="button"
-							aria-label="Close settings"
+							aria-label="Close customize panel"
 							onClick={onClose}
 							className="text-muted hover:text-text rounded-sm flex size-8 items-center justify-center"
 						>

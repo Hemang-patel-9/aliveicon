@@ -19,12 +19,15 @@ export function LetterRail({ anchors }: LetterRailProps) {
 		const update = () => {
 			frame = 0;
 			const line = layout.headerHeight + layout.toolbarHeight + 24;
+			const root = document.documentElement;
+			const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
 			let current: string | null = null;
 			for (const letter of LETTERS) {
 				const id = anchors[letter];
 				const el = id ? document.getElementById(id) : null;
 				if (!el) continue;
-				if (el.getBoundingClientRect().top <= line) current = letter;
+				const top = el.getBoundingClientRect().top;
+				if (top <= line || (atBottom && top < window.innerHeight)) current = letter;
 				else break;
 			}
 			setActive(current);
@@ -67,7 +70,7 @@ export function LetterRail({ anchors }: LetterRailProps) {
 							'rounded-sm duration-fast font-mono flex size-6 items-center justify-center text-xs uppercase transition-colors',
 							!enabled && 'text-subtle opacity-30',
 							enabled && active !== letter && 'text-muted hover:text-text',
-							enabled && active === letter && 'bg-accent text-on-accent'
+							enabled && active === letter && 'bg-brand text-on-brand'
 						)}
 					>
 						{letter}

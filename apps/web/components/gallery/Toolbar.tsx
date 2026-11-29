@@ -9,12 +9,16 @@ interface ToolbarProps {
 	query: string;
 	onQuery: (value: string) => void;
 	onPlayAll: () => void;
-	onOpenSettings: () => void;
+	onCustomize: () => void;
+	customizing: boolean;
 }
 
 const { features } = siteConfig;
 
-export function Toolbar({ query, onQuery, onPlayAll, onOpenSettings }: ToolbarProps) {
+const actionClass =
+	'border-hair rounded-control bg-surface text-text hover:border-border-strong duration-fast flex size-(--control-h) shrink-0 items-center justify-center gap-2 text-sm font-medium transition-colors sm:w-auto sm:px-3';
+
+export function Toolbar({ query, onQuery, onPlayAll, onCustomize, customizing }: ToolbarProps) {
 	const input = useRef<HTMLInputElement>(null);
 
 	useEffect(() => {
@@ -73,25 +77,22 @@ export function Toolbar({ query, onQuery, onPlayAll, onOpenSettings }: ToolbarPr
 					</kbd>
 				) : null}
 			</div>
-			<div className="flex-1" />
+			<div className="hidden flex-1 sm:block" />
 			{features.playAll ? (
-				<button
-					type="button"
-					onClick={onPlayAll}
-					className="border-hair rounded-control bg-surface text-text hover:border-border-strong duration-fast flex h-(--control-h) shrink-0 items-center gap-2 px-3 text-sm font-medium transition-colors"
-				>
+				<button type="button" onClick={onPlayAll} className={actionClass}>
 					<PlayGlyph width={14} height={14} />
-					<span className="hidden sm:inline">Play all visible</span>
-					<span className="sm:hidden">Play</span>
+					<span className="sr-only sm:not-sr-only">Play all visible</span>
 				</button>
 			) : null}
 			<button
+				id="customize-button"
 				type="button"
-				onClick={onOpenSettings}
-				className="g-settings-btn border-hair rounded-control bg-surface text-text hover:border-border-strong duration-fast h-(--control-h) shrink-0 items-center gap-2 px-3 text-sm font-medium transition-colors"
+				aria-expanded={customizing}
+				onClick={onCustomize}
+				className={`${actionClass} aria-expanded:border-brand aria-expanded:text-brand`}
 			>
 				<SlidersGlyph width={14} height={14} />
-				Settings
+				<span className="sr-only sm:not-sr-only">Customize</span>
 			</button>
 		</div>
 	);

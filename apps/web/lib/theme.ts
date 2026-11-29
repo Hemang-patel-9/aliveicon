@@ -1,6 +1,7 @@
 import type { ColorTokens, SiteConfig, ThemeConfig } from './config';
 
 export const THEME_KEY = 'aliveicon:theme';
+export const PANEL_KEY = 'aliveicon:settings-panel';
 
 const colorVar = (key: string) => `--c-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
 
@@ -33,10 +34,9 @@ function layoutCss(theme: ThemeConfig) {
 	return [
 		'.g-shell{display:grid;grid-template-columns:minmax(0,1fr)}',
 		'.g-sidebar,.g-rail{display:none}',
-		'.g-settings-btn{display:inline-flex}',
 		'.g-grid[data-cols="fixed"]{grid-template-columns:repeat(var(--g-cols-phone),minmax(0,1fr))}',
 		`@media (min-width:${phone}px){.g-grid[data-cols="fixed"]{grid-template-columns:repeat(var(--g-cols-tablet),minmax(0,1fr))}}`,
-		`@media (min-width:${tablet}px){.g-grid[data-cols="fixed"]{grid-template-columns:repeat(var(--g-cols-desktop),minmax(0,1fr))}.g-shell{grid-template-columns:var(--sidebar-w) minmax(0,1fr)}.g-sidebar{display:block}.g-rail{display:flex}.g-settings-btn{display:none}.g-sheet{display:none}}`,
+		`@media (min-width:${tablet}px){.g-grid[data-cols="fixed"]{grid-template-columns:repeat(var(--g-cols-desktop),minmax(0,1fr))}:root[data-settings="open"] .g-shell{grid-template-columns:var(--sidebar-w) minmax(0,1fr)}:root[data-settings="open"] .g-sidebar{display:block}.g-rail{display:flex}.g-sheet{display:none}}`,
 	].join('\n');
 }
 
@@ -103,5 +103,5 @@ export function buildThemeCss(config: SiteConfig) {
 
 export function buildThemeScript(config: SiteConfig) {
 	const { default: fallback, allowSystem } = config.theme.modes;
-	return `(function(){try{var d=document.documentElement;var c=null;try{c=localStorage.getItem(${JSON.stringify(THEME_KEY)})}catch(e){}if(c!=='light'&&c!=='dark'&&c!=='system')c=${JSON.stringify(fallback)};if(c==='system'&&!${JSON.stringify(allowSystem)})c=${JSON.stringify(fallback === 'system' ? 'light' : fallback)};var r=c==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):c;d.setAttribute('data-theme',r);d.setAttribute('data-theme-choice',c)}catch(e){}})();`;
+	return `(function(){try{var d=document.documentElement;var c=null;try{c=localStorage.getItem(${JSON.stringify(THEME_KEY)})}catch(e){}if(c!=='light'&&c!=='dark'&&c!=='system')c=${JSON.stringify(fallback)};if(c==='system'&&!${JSON.stringify(allowSystem)})c=${JSON.stringify(fallback === 'system' ? 'light' : fallback)};var r=c==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):c;d.setAttribute('data-theme',r);d.setAttribute('data-theme-choice',c);try{if(localStorage.getItem(${JSON.stringify(PANEL_KEY)})==='open')d.setAttribute('data-settings','open')}catch(e){}}catch(e){}})();`;
 }

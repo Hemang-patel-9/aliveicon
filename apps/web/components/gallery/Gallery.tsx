@@ -11,10 +11,12 @@ import {
 } from 'react';
 import { SettingsPanel } from '@/components/settings/SettingsPanel';
 import { SettingsSheet } from '@/components/settings/SettingsSheet';
+import { XGlyph } from '@/components/ui/glyphs';
 import { copyText, useCopyMessage } from '@/lib/copy-store';
 import { setGridMetrics } from '@/lib/grid-metrics';
 import { CLIENT_PREFIX, SERVER_PREFIX } from '@/lib/hydration-gate';
 import { icons, iconsWithAliases, type Icon } from '@/lib/icons';
+import { isPanelOpen, setPanelOpen, usePanelOpen } from '@/lib/panel-store';
 import { playSlugs } from '@/lib/play-store';
 import { setActiveTile } from '@/lib/roving-store';
 import { searchItems, tokenize } from '@/lib/search';
@@ -57,6 +59,7 @@ export function Gallery() {
 	const [query, setQuery] = useState('');
 	const deferredQuery = useDeferredValue(query);
 	const [sheetOpen, setSheetOpen] = useState(false);
+	const panelOpen = usePanelOpen();
 	const copyMessage = useCopyMessage();
 
 	const pool = settings.showAliases ? iconsWithAliases : icons;
@@ -204,6 +207,14 @@ export function Gallery() {
 
 	const closeSheet = useCallback(() => setSheetOpen(false), []);
 
+	const customize = useCallback(() => {
+		if (window.matchMedia(`(min-width:${layout.breakpoints.tablet}px)`).matches) {
+			setPanelOpen(!isPanelOpen());
+		} else {
+			setSheetOpen(true);
+		}
+	}, []);
+
 	const anchors = useMemo(() => {
 		const out: Record<string, string> = {};
 		for (const group of groups) {
@@ -227,7 +238,21 @@ export function Gallery() {
 
 	return (
 		<div className="g-shell" style={shellStyle}>
-			<aside className="g-sidebar" aria-label="Gallery settings">
+			<aside id="customize-panel" className="g-sidebar" aria-label="Gallery settings">
+				<div className="border-b-hair bg-canvas sticky top-0 z-10 flex h-(--toolbar-h) items-center justify-between px-4">
+					<h2 className="text-text text-sm font-medium">Customize</h2>
+					<button
+						type="button"
+						aria-label="Close customize panel"
+						onClick={() => {
+							setPanelOpen(false);
+							document.getElementById('customize-button')?.focus();
+						}}
+						className="text-muted hover:text-text rounded-sm flex size-8 items-center justify-center"
+					>
+						<XGlyph />
+					</button>
+				</div>
 				<SettingsPanel />
 			</aside>
 			<div className="min-w-0">
@@ -235,7 +260,8 @@ export function Gallery() {
 					query={query}
 					onQuery={setQuery}
 					onPlayAll={playAll}
-					onOpenSettings={() => setSheetOpen(true)}
+					onCustomize={customize}
+					customizing={panelOpen || sheetOpen}
 				/>
 				<div className="flex px-4 sm:px-6">
 					<div className="min-w-0 flex-1 py-6" onKeyDown={onKeyDown}>

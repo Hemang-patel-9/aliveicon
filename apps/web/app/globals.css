@@ -254,6 +254,10 @@
 		border-color: var(--g-hover-border);
 	}
 
+	.g-grid:not([data-preview='light'], [data-preview='dark']) .g-tile:hover {
+		color: var(--c-brand);
+	}
+
 	.g-grid[data-style='hairline'] .g-tile {
 		border-width: 0 var(--border-w) var(--border-w) 0;
 		border-color: var(--c-border);
@@ -386,6 +390,12 @@
 		letter-spacing: 0.04em;
 	}
 
+	.g-badge[data-kind='new'] {
+		border-color: var(--c-brand);
+		background: var(--c-brand-subtle);
+		color: var(--c-brand);
+	}
+
 	.g-sidebar {
 		position: sticky;
 		top: var(--header-h);
@@ -481,8 +491,8 @@
 		margin-top: -6px;
 		border: 2px solid var(--c-canvas);
 		border-radius: 9999px;
-		background: var(--c-accent);
-		box-shadow: 0 0 0 1px var(--c-accent);
+		background: var(--c-brand);
+		box-shadow: 0 0 0 1px var(--c-brand);
 	}
 
 	.range::-moz-range-track {
@@ -496,8 +506,8 @@
 		height: 10px;
 		border: 2px solid var(--c-canvas);
 		border-radius: 9999px;
-		background: var(--c-accent);
-		box-shadow: 0 0 0 1px var(--c-accent);
+		background: var(--c-brand);
+		box-shadow: 0 0 0 1px var(--c-brand);
 	}
 
 	.range:focus-visible {
