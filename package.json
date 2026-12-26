@@ -86,7 +86,7 @@
     "publint": "^0.3.25",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "rollup": "^4.68.0",
+    "rollup": "^5.0.4",
     "rollup-plugin-typescript2": "^0.37.0",
     "typescript": "~7.0.2",
     "typescript6": "npm:typescript@~6.0.3",
